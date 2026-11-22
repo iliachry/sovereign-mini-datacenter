@@ -42,8 +42,8 @@ locals {
       listen_port = var.listen_port
       peers = [
         for peer_name, peer_val in var.nodes : {
-          public_key           = wireguard_asymmetric_key.node_key[peer_name].public_key
-          preshared_key        = wireguard_preshared_key.pair_key[join("|", sort([node_name, peer_name]))].key
+          public_key    = wireguard_asymmetric_key.node_key[peer_name].public_key
+          preshared_key = wireguard_preshared_key.pair_key[join("|", sort([node_name, peer_name]))].key
           # A peer is only ever the route for its own /32 plus the extra CIDRs
           # explicitly placed behind it. Routing the whole mesh subnet to every
           # peer would make WireGuard send all overlay traffic to a single peer.
