@@ -44,5 +44,6 @@ deploy/data/
 _output/
 kubeconfig
 talosconfig
-# Local walkthrough recordings (not tracked)
+# Local walkthrough recordings & Playwright diagnostics (not tracked)
 artifacts/
+evidence/

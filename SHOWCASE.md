@@ -29,7 +29,7 @@ The design is a 9U 19" aluminum rack system powered by 10.24 kWh LiFePO4 batteri
 • 🛡️ Security: Headscale WireGuard mesh VPN + CrowdSec intrusion detection (detection only, no blocking yet) with the `smdc audit` Linux hardening audit. No certification; planned items (mutual TLS, TPM-sealed keys) are listed in COMPLIANCE.md.
 • 🌐 3D WebGL Digital Twin: Interactive 3D model with 0-100% exploded assembly, an illustrative thermal heatmap, an animated satellite-tracking antenna, and an interactive sizing calculator. It shows simulated data unless pointed at a running node.
 
-3D Digital Twin & Sizing Calculator: https://iliachry.gr/sovereign-mini-datacenter/
+3D Digital Twin & Sizing Calculator: https://iliachry.com/sovereign-mini-datacenter/
 GitHub Repo: https://github.com/iliachry/sovereign-mini-datacenter
 Python CLI: `pip install sovereign-dc` / `smdc`
 
@@ -66,6 +66,6 @@ I wanted to share the Sovereign Mini Datacenter — an end-to-end open-source bl
 * ESP32 telemetry bridge firmware for VE.Direct and DS18B20 probes (host-tested parser)
 * CrowdSec intrusion detection (bouncer not yet wired)
 
-👉 Interactive 3D WebGL Model & Off-Grid Sizing Calculator: https://iliachry.gr/sovereign-mini-datacenter/
+👉 Interactive 3D WebGL Model & Off-Grid Sizing Calculator: https://iliachry.com/sovereign-mini-datacenter/
 👉 Full Blueprints, BOM & Schematics: https://github.com/iliachry/sovereign-mini-datacenter
 ```

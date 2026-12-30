@@ -485,7 +485,7 @@ class TestDashboardCors:
         assert "Access-Control-Allow-Origin" not in _sent_headers(h)
 
     def test_configured_origins_and_wildcard_opt_in(self, monkeypatch):
-        monkeypatch.setenv("SMDC_CORS_ORIGIN", "https://iliachry.gr, https://ops.example/")
+        monkeypatch.setenv("SMDC_CORS_ORIGIN", "https://iliachry.com, https://ops.example/")
         h = _handler("/api/status", headers={"Origin": "https://ops.example"})
         h.do_GET()
         assert _sent_headers(h)["Access-Control-Allow-Origin"] == "https://ops.example"

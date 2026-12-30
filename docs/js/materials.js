@@ -188,13 +188,20 @@ export function createScreenCanvasTexture(title, subtitle, statusText) {
   ctx.font = 'bold 18px monospace';
   ctx.fillText(statusText || 'STATUS: SIMULATED', 16, 136);
 
-  // Waveform line
+  // Waveform line (deterministic Mulberry32 jitter)
+  let _wSeed = 0x57415645;
+  const _wRand = () => {
+    _wSeed = (_wSeed + 0x6d2b79f5) | 0;
+    let t = Math.imul(_wSeed ^ (_wSeed >>> 15), 1 | _wSeed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
   ctx.strokeStyle = '#38bdf8';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(16, 200);
   for (let x = 16; x < 496; x += 16) {
-    const y = 200 + Math.sin(x * 0.05) * 15 + (Math.random() - 0.5) * 6;
+    const y = 200 + Math.sin(x * 0.05) * 15 + (_wRand() - 0.5) * 6;
     ctx.lineTo(x, y);
   }
   ctx.stroke();

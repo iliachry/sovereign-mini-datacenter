@@ -60,7 +60,7 @@
   }
 
   .slide-title-group h2 {
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 800;
     letter-spacing: -0.5px;
     color: #ffffff;
@@ -74,7 +74,7 @@
   }
 
   .slide-title-group p.subtitle {
-    font-size: 11.5px;
+    font-size: 12px;
     color: #94a3b8;
     margin-top: 2px;
     font-weight: 500;
@@ -84,7 +84,7 @@
     background: rgba(16, 185, 129, 0.12);
     border: 1px solid rgba(16, 185, 129, 0.3);
     color: #10b981;
-    font-size: 9.5px;
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.8px;
@@ -99,7 +99,7 @@
     align-items: center;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
     padding-top: 5px;
-    font-size: 9px;
+    font-size: 11px;
     color: #64748b;
     font-weight: 500;
   }
@@ -122,7 +122,7 @@
   /* Visual Images & Strictly Uncropped Frames */
   .visual-frame {
     position: relative;
-    border-radius: 10px;
+    border-radius: 8px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.12);
     background: #020617;
@@ -148,7 +148,7 @@
     right: 0;
     padding: 4px 8px;
     background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.85) 100%);
-    font-size: 9px;
+    font-size: 11px;
     color: #cbd5e1;
     font-weight: 600;
     text-align: center;
@@ -207,8 +207,8 @@
     justify-content: center;
     width: 18px;
     height: 18px;
-    border-radius: 50%;
-    font-size: 9px;
+    border-radius: 9999px;
+    font-size: 11px;
     font-weight: 800;
     font-family: 'JetBrains Mono', monospace;
   }
@@ -219,13 +219,13 @@
   .step-red .flow-step-number { background: rgba(244, 63, 94, 0.25); color: #fb7185; }
 
   .flow-step-title {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
     color: #ffffff;
   }
 
   .flow-step-desc {
-    font-size: 10px;
+    font-size: 11px;
     color: #94a3b8;
     line-height: 1.4;
   }
@@ -312,7 +312,7 @@
   .stat-value.red { color: #fb7185; }
 
   .stat-label {
-    font-size: 9.5px;
+    font-size: 11px;
     color: #94a3b8;
     margin-top: 2px;
     font-weight: 600;
@@ -325,7 +325,7 @@
     display: inline-block;
     padding: 2px 7px;
     border-radius: 4px;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.3px;
     font-family: 'JetBrains Mono', monospace;
@@ -339,7 +339,7 @@
   .deck-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 10.5px;
+    font-size: 11px;
   }
 
   .deck-table th {
@@ -350,7 +350,7 @@
     border-bottom: 2px solid rgba(255, 255, 255, 0.12);
     font-weight: 700;
     text-transform: uppercase;
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 0.5px;
   }
 
@@ -388,7 +388,7 @@
     background: rgba(16, 185, 129, 0.12);
     border: 1px solid rgba(16, 185, 129, 0.35);
     color: #34d399;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -398,7 +398,7 @@
   }
 
   .cover-title {
-    font-size: 42px;
+    font-size: 32px;
     font-weight: 800;
     color: #ffffff;
     letter-spacing: -1.2px;
@@ -411,7 +411,7 @@
   }
 
   .cover-subtitle {
-    font-size: 13.5px;
+    font-size: 14px;
     color: #94a3b8;
     line-height: 1.45;
     font-weight: 500;
@@ -422,7 +422,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px 12px;
-    font-size: 10.5px;
+    font-size: 11px;
     color: #64748b;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     padding-top: 12px;
@@ -431,12 +431,13 @@
   .cover-meta-grid div strong {
     color: #cbd5e1;
   }
-</style>
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
 </head>
 <body>
 
 <!-- ==================== SLIDE 1: COVER ==================== -->
-<div class="slide">
+<div role="region" aria-label="Slide 1" class="slide">
   <div class="cover-grid">
     <div>
       <div class="cover-badge">
@@ -460,7 +461,7 @@
     </div>
   </div>
 
-  <div class="slide-footer">
+  <div role="region" aria-label="Slide 2" class="slide-footer">
     <span class="logo-brand">SMDC-Agri</span>
     <span>IFS Awards 2026</span>
     <span>Slide 01 / 08</span>
@@ -468,16 +469,16 @@
 </div>
 
 <!-- ==================== SLIDE 2: THE PROBLEM ==================== -->
-<div class="slide">
-  <div class="slide-header">
-    <div class="slide-title-group">
+<div role="region" aria-label="Slide 3" class="slide">
+  <div role="region" aria-label="Slide 4" class="slide-header">
+    <div role="region" aria-label="Slide 5" class="slide-title-group">
       <h2>The Rural Grid Bottleneck for <span class="accent">Agri-PV Expansion</span></h2>
       <p class="subtitle">Why high-potential agrivoltaic projects face grid connection refusal, severe curtailment, and stalled licensing</p>
     </div>
-    <div class="slide-badge">1. The Challenge</div>
+    <div role="region" aria-label="Slide 6" class="slide-badge">1. The Challenge</div>
   </div>
 
-  <div class="slide-body">
+  <div role="region" aria-label="Slide 7" class="slide-body">
     <!-- Visual Grid Failure Flowchart -->
     <div class="flow-container" style="margin-bottom: 6px;">
       <div class="flow-step step-green">
@@ -531,14 +532,14 @@
     <div class="grid-2">
       <div class="card highlight-green">
         <h3 style="font-size: 12px; margin-bottom: 3px; color: #34d399;">🌱 Clean Energy Ambition</h3>
-        <p style="font-size: 10.5px; line-height: 1.4; color: #cbd5e1;">
+        <p style="font-size: 11px; line-height: 1.4; color: #cbd5e1;">
           Greenhouses offer massive dual-use surface area for semi-transparent BIPV solar glass. Clean power can be harvested without consuming valuable agricultural land or impacting crop growth.
         </p>
       </div>
 
       <div class="card highlight-red">
         <h3 style="font-size: 12px; margin-bottom: 3px; color: #fb7185;">⚠️ Rural Grid Reality</h3>
-        <p style="font-size: 10.5px; line-height: 1.4; color: #cbd5e1;">
+        <p style="font-size: 11px; line-height: 1.4; color: #cbd5e1;">
           Rural distribution grids in Greece and Southern Europe lack transmission capacity. Upgrading substations takes 5+ years, resulting in outright grid connection rejections for farmers.
         </p>
       </div>
@@ -561,7 +562,7 @@
     </div>
   </div>
 
-  <div class="slide-footer">
+  <div role="region" aria-label="Slide 8" class="slide-footer">
     <span class="logo-brand">SMDC-Agri</span>
     <span>IFS Awards 2026</span>
     <span>Slide 02 / 08</span>
@@ -569,16 +570,16 @@
 </div>
 
 <!-- ==================== SLIDE 3: THE SOLUTION ==================== -->
-<div class="slide">
-  <div class="slide-header">
-    <div class="slide-title-group">
+<div role="region" aria-label="Slide 9" class="slide">
+  <div role="region" aria-label="Slide 10" class="slide-header">
+    <div role="region" aria-label="Slide 11" class="slide-title-group">
       <h2>The Core Innovation: <span class="accent">"Compute as a Virtual Battery"</span></h2>
       <p class="subtitle">Transforming stranded solar kilowatt-hours into on-premise AI intelligence (design target: ~0.1 s shed actuation after detection)</p>
     </div>
-    <div class="slide-badge">2. The Solution</div>
+    <div role="region" aria-label="Slide 12" class="slide-badge">2. The Solution</div>
   </div>
 
-  <div class="slide-body">
+  <div role="region" aria-label="Slide 13" class="slide-body">
     <!-- 4-Stage Horizontal Energy-to-Compute Pipeline Diagram -->
     <div class="flow-container" style="margin-bottom: 6px;">
       <div class="flow-step step-green">
@@ -634,7 +635,7 @@
         <span style="font-size: 12px; font-weight: 700; color: #ffffff;">💡 Why Add Compute to a Chemical Battery (BESS):</span>
         <span class="tag tag-green">No Cycle Wear · Digital Revenue</span>
       </div>
-      <p style="font-size: 10.5px; line-height: 1.4; color: #cbd5e1; margin-top: 4px;">
+      <p style="font-size: 11px; line-height: 1.4; color: #cbd5e1; margin-top: 4px;">
         A battery stops absorbing when it is full; a compute load keeps turning surplus into work. <strong>SMDC-Agri</strong> absorbs surplus behind the meter <strong>only while</strong> the surplus is within the controllable load range (390W per node, 480W peak) and the 10.24 kWh battery has headroom. <strong>Beyond that, energy is curtailed or exported</strong>: zero-export compliance still needs the PV inverter's own export limiter, and absorbing more needs more nodes.
       </p>
     </div>
@@ -660,7 +661,7 @@
     </div>
   </div>
 
-  <div class="slide-footer">
+  <div role="region" aria-label="Slide 14" class="slide-footer">
     <span class="logo-brand">SMDC-Agri</span>
     <span>IFS Awards 2026</span>
     <span>Slide 03 / 08</span>
@@ -668,16 +669,16 @@
 </div>
 
 <!-- ==================== SLIDE 4: ARCHITECTURE & DGX SPARK ==================== -->
-<div class="slide">
-  <div class="slide-header">
-    <div class="slide-title-group">
+<div role="region" aria-label="Slide 15" class="slide">
+  <div role="region" aria-label="Slide 16" class="slide-header">
+    <div role="region" aria-label="Slide 17" class="slide-title-group">
       <h2>Architecture &amp; <span class="accent">Zero-CapEx Validation Engine</span></h2>
       <p class="subtitle">Validating dynamic load shedding on in-house DGX Spark hardware without equipment purchasing (30 s polling today; sub-second is a design target)</p>
     </div>
-    <div class="slide-badge">3. Technical Architecture</div>
+    <div role="region" aria-label="Slide 18" class="slide-badge">3. Technical Architecture</div>
   </div>
 
-  <div class="slide-body">
+  <div role="region" aria-label="Slide 19" class="slide-body">
     <div class="grid-2" style="align-items: center; gap: 16px;">
       <!-- Left: Strictly Uncropped 16:9 Hardware Render -->
       <div class="visual-frame">
@@ -691,30 +692,30 @@
       <div style="display: flex; flex-direction: column; gap: 8px;">
         <div class="card highlight-green" style="padding: 8px 12px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
-            <span style="font-size: 11.5px; font-weight: 700; color: #ffffff;">Tier 1: Power &amp; Thermal Plane</span>
+            <span style="font-size: 12px; font-weight: 700; color: #ffffff;">Tier 1: Power &amp; Thermal Plane</span>
             <span class="tag tag-green">Hardware Layer</span>
           </div>
-          <p style="font-size: 10px; color: #cbd5e1; line-height: 1.35;">
+          <p style="font-size: 11px; color: #cbd5e1; line-height: 1.35;">
             Direct DC coupling with BRITE PanePower glass + 48V LiFePO4 buffer. The DGX Spark AI nodes are air-cooled and only the host is liquid-cooled; waste heat is exhausted into the greenhouse.
           </p>
         </div>
 
         <div class="card highlight-cyan" style="padding: 8px 12px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
-            <span style="font-size: 11.5px; font-weight: 700; color: #ffffff;">Tier 2: Sentinel OS Orchestrator</span>
+            <span style="font-size: 12px; font-weight: 700; color: #ffffff;">Tier 2: Sentinel OS Orchestrator</span>
             <span class="tag tag-cyan">Priority Shedding</span>
           </div>
-          <p style="font-size: 10px; color: #cbd5e1; line-height: 1.35;">
+          <p style="font-size: 11px; color: #cbd5e1; line-height: 1.35;">
             Priority tiers: <strong>L₀ Life Support</strong> (irrigation, ventilation) is never paused, while <strong>L₄ to L₁ compute</strong> is paused tier by tier as the battery falls below 50 / 30 / 20 / 10 %.
           </p>
         </div>
 
         <div class="card highlight-amber" style="padding: 8px 12px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
-            <span style="font-size: 11.5px; font-weight: 700; color: #ffffff;">Tier 3: In-House DGX Spark Platform</span>
+            <span style="font-size: 12px; font-weight: 700; color: #ffffff;">Tier 3: In-House DGX Spark Platform</span>
             <span class="tag tag-amber">Zero-CapEx Validation</span>
           </div>
-          <p style="font-size: 10px; color: #cbd5e1; line-height: 1.35;">
+          <p style="font-size: 11px; color: #cbd5e1; line-height: 1.35;">
             Hardware-in-the-Loop (HIL) emulation on 2× NVIDIA DGX Spark (GB10, 128 GB unified memory each) with real PanePower I-V curves, simulating feeder voltage sags and load shedding (design-target actuation: 45 ms GPU power cap, 110 ms relay shed; not measured).
           </p>
         </div>
@@ -738,7 +739,7 @@
     </div>
   </div>
 
-  <div class="slide-footer">
+  <div role="region" aria-label="Slide 20" class="slide-footer">
     <span class="logo-brand">SMDC-Agri</span>
     <span>IFS Awards 2026</span>
     <span>Slide 04 / 08</span>
@@ -746,16 +747,16 @@
 </div>
 
 <!-- ==================== SLIDE 5: AGRI-TECH WORKLOADS ==================== -->
-<div class="slide">
-  <div class="slide-header">
-    <div class="slide-title-group">
+<div role="region" aria-label="Slide 21" class="slide">
+  <div role="region" aria-label="Slide 22" class="slide-header">
+    <div role="region" aria-label="Slide 23" class="slide-title-group">
       <h2>Greenhouse Digital Twin &amp; <span class="accent">Smart Edge AI</span></h2>
       <p class="subtitle">Complete 3D architecture: real-time canopy computer vision, PAR optimization, and autonomous hydroponics</p>
     </div>
-    <div class="slide-badge">4. Edge Applications</div>
+    <div role="region" aria-label="Slide 24" class="slide-badge">4. Edge Applications</div>
   </div>
 
-  <div class="slide-body" style="align-items: center;">
+  <div role="region" aria-label="Slide 25" class="slide-body" style="align-items: center;">
     <!-- Full 16:9 Strictly Uncropped Architectural Diagram -->
     <div class="visual-frame" style="max-width: 185mm;">
       <img src="figures/agripv_architecture_diagram.jpg" alt="3D Greenhouse Digital Twin Architecture">
@@ -768,28 +769,28 @@
     <div class="grid-3" style="width: 100%;">
       <div class="card highlight-cyan">
         <h3 style="font-size: 11px; color: #38bdf8; margin-bottom: 2px;">🌱 1. Edge Computer Vision</h3>
-        <p style="font-size: 9.5px; color: #cbd5e1; line-height: 1.35;">
+        <p style="font-size: 11px; color: #cbd5e1; line-height: 1.35;">
           TensorRT models detect fungal mold, leaf blight, and fruit ripeness locally. Zero cloud egress costs and instant alerts.
         </p>
       </div>
 
       <div class="card highlight-green">
         <h3 style="font-size: 11px; color: #34d399; margin-bottom: 2px;">☀️ 2. Dynamic PAR Balancing</h3>
-        <p style="font-size: 9.5px; color: #cbd5e1; line-height: 1.35;">
+        <p style="font-size: 11px; color: #cbd5e1; line-height: 1.35;">
           Couples live solar radiation with plant photobiology, balancing energy harvest vs. crop Daily Light Integral (DLI).
         </p>
       </div>
 
       <div class="card highlight-amber">
         <h3 style="font-size: 11px; color: #fbbf24; margin-bottom: 2px;">💧 3. Autonomous Life-Support</h3>
-        <p style="font-size: 9.5px; color: #cbd5e1; line-height: 1.35;">
+        <p style="font-size: 11px; color: #cbd5e1; line-height: 1.35;">
           Keeps nutrient dosing, water pumps and ventilation fans in the last-shed tier. Runtime without sun is limited by the 10.24 kWh battery.
         </p>
       </div>
     </div>
   </div>
 
-  <div class="slide-footer">
+  <div role="region" aria-label="Slide 26" class="slide-footer">
     <span class="logo-brand">SMDC-Agri</span>
     <span>IFS Awards 2026</span>
     <span>Slide 05 / 08</span>
@@ -797,16 +798,16 @@
 </div>
 
 <!-- ==================== SLIDE 6: OFF-GRID COMMS & RESILIENCE ==================== -->
-<div class="slide">
-  <div class="slide-header">
-    <div class="slide-title-group">
+<div role="region" aria-label="Slide 27" class="slide">
+  <div role="region" aria-label="Slide 28" class="slide-header">
+    <div role="region" aria-label="Slide 29" class="slide-title-group">
       <h2>Off-Grid Resilience &amp; <span class="accent">Multi-Spectral Comms</span></h2>
       <p class="subtitle">Designed to keep operating in remote rural regions without public cellular or commercial fiber networks</p>
     </div>
-    <div class="slide-badge">5. Resilience &amp; Comms</div>
+    <div role="region" aria-label="Slide 30" class="slide-badge">5. Resilience &amp; Comms</div>
   </div>
 
-  <div class="slide-body">
+  <div role="region" aria-label="Slide 31" class="slide-body">
     <!-- 3-Tier Network Failover Schematic -->
     <div class="flow-container" style="margin-bottom: 6px;">
       <div class="flow-step step-green">
@@ -848,14 +849,14 @@
     <div class="grid-2">
       <div class="card highlight-green">
         <h3 style="font-size: 12px; color: #34d399; margin-bottom: 3px;">🛡️ &lt; 20 ms UPS Transfer on Grid Loss</h3>
-        <p style="font-size: 10.5px; color: #cbd5e1; line-height: 1.4;">
+        <p style="font-size: 11px; color: #cbd5e1; line-height: 1.4;">
           When a weak rural feeder drops, the Victron MultiPlus-II 48/3000/35-32 inverter/charger takes over the loads on its AC output in less than 20 ms (Victron datasheet), so computers and electronics keep running. Backed-up load is limited by its 3 kVA rating.
         </p>
       </div>
 
       <div class="card highlight-cyan">
         <h3 style="font-size: 12px; color: #38bdf8; margin-bottom: 3px;">🔐 On-Site Data &amp; Operational Sovereignty</h3>
-        <p style="font-size: 10.5px; color: #cbd5e1; line-height: 1.4;">
+        <p style="font-size: 11px; color: #cbd5e1; line-height: 1.4;">
           Agricultural yields, proprietary recipes and sensor logs are processed and stored on site. Software packages are signed with ML-DSA (FIPS 204 algorithm); post-quantum protection of mesh links is planned, not implemented.
         </p>
       </div>
@@ -878,7 +879,7 @@
     </div>
   </div>
 
-  <div class="slide-footer">
+  <div role="region" aria-label="Slide 32" class="slide-footer">
     <span class="logo-brand">SMDC-Agri</span>
     <span>IFS Awards 2026</span>
     <span>Slide 06 / 08</span>
@@ -886,16 +887,16 @@
 </div>
 
 <!-- ==================== SLIDE 7: TECHNO-ECONOMICS ==================== -->
-<div class="slide">
-  <div class="slide-header">
-    <div class="slide-title-group">
+<div role="region" aria-label="Slide 33" class="slide">
+  <div role="region" aria-label="Slide 34" class="slide-header">
+    <div role="region" aria-label="Slide 35" class="slide-title-group">
       <h2>Techno-Economic Scenario: <span class="accent">~4-Year Payback Target</span></h2>
       <p class="subtitle">Scenario figures, not measurements: they hold only if compute load and battery are sized to the surplus; beyond that, energy is curtailed or exported</p>
     </div>
-    <div class="slide-badge">6. Business Case</div>
+    <div role="region" aria-label="Slide 36" class="slide-badge">6. Business Case</div>
   </div>
 
-  <div class="slide-body">
+  <div role="region" aria-label="Slide 37" class="slide-body">
     <table class="deck-table" style="margin-bottom: 6px;">
       <thead>
         <tr>
@@ -955,7 +956,7 @@
     </div>
   </div>
 
-  <div class="slide-footer">
+  <div role="region" aria-label="Slide 38" class="slide-footer">
     <span class="logo-brand">SMDC-Agri</span>
     <span>IFS Awards 2026</span>
     <span>Slide 07 / 08</span>
@@ -963,20 +964,20 @@
 </div>
 
 <!-- ==================== SLIDE 8: THE ROADMAP & TEAM ==================== -->
-<div class="slide">
-  <div class="slide-header">
-    <div class="slide-title-group">
+<div role="region" aria-label="Slide 39" class="slide">
+  <div role="region" aria-label="Slide 40" class="slide-header">
+    <div role="region" aria-label="Slide 41" class="slide-title-group">
       <h2>The Journey to Impact: <span class="accent">Bootcamp &amp; Validation Roadmap</span></h2>
       <p class="subtitle">Focused technical co-design and validation milestones with BRITE using our in-house DGX Spark testbed</p>
     </div>
-    <div class="slide-badge">7. Roadmap &amp; Team</div>
+    <div role="region" aria-label="Slide 42" class="slide-badge">7. Roadmap &amp; Team</div>
   </div>
 
-  <div class="slide-body">
+  <div role="region" aria-label="Slide 43" class="slide-body">
     <!-- Horizontal Milestone Flow -->
     <div class="grid-2" style="gap: 12px;">
       <div class="card" style="border: 1.5px solid rgba(255, 255, 255, 0.12); padding: 18px 16px; text-align: center; background: rgba(15, 23, 42, 0.75);">
-        <div style="font-size: 15px; font-weight: 800; color: #38bdf8; margin-bottom: 8px;">
+        <div style="font-size: 16px; font-weight: 800; color: #38bdf8; margin-bottom: 8px;">
           Bootcamp Stage
         </div>
         <p style="font-size: 11px; line-height: 1.45; color: #cbd5e1; max-width: 95%; margin: 0 auto;">
@@ -985,7 +986,7 @@
       </div>
 
       <div class="card" style="border: 1.5px solid rgba(255, 255, 255, 0.12); padding: 18px 16px; text-align: center; background: rgba(15, 23, 42, 0.75);">
-        <div style="font-size: 15px; font-weight: 800; color: #38bdf8; margin-bottom: 8px;">
+        <div style="font-size: 16px; font-weight: 800; color: #38bdf8; margin-bottom: 8px;">
           Validation Stage
         </div>
         <p style="font-size: 11px; line-height: 1.45; color: #cbd5e1; max-width: 95%; margin: 0 auto;">
@@ -998,22 +999,22 @@
     <div class="card highlight-green" style="padding: 10px 14px;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
         <span style="font-size: 12px; font-weight: 700; color: #ffffff;">👥 The Multidisciplinary Engineering Team:</span>
-        <span style="font-size: 10.5px; color: #34d399; font-weight: 600;">Metatopia Studio · Thessaloniki, Greece</span>
+        <span style="font-size: 11px; color: #34d399; font-weight: 600;">Metatopia Studio · Thessaloniki, Greece</span>
       </div>
-      <p style="font-size: 10.5px; line-height: 1.45; color: #cbd5e1;">
+      <p style="font-size: 11px; line-height: 1.45; color: #cbd5e1;">
         <strong>Ilias Chrysovergis</strong> (CEO/CTO, Dipl. ECE AUTh, MSc Imperial College London, PhD cand., Global 1st Microsoft Imagine Cup) · <strong>Archontis Kostis</strong> (Lead Software &amp; Cloud Architect, MSc UoM) · <strong>Elena Vagiannopoulou</strong> (Operations &amp; Materials Lead, BSc Chemistry AUTh) · <strong>Nikos Nikolaidis</strong> (Full Stack &amp; Systems, BSc UoM) · <strong>Stelios Palatidis</strong> (Edge &amp; Mobile Systems, BSc UoM).
       </p>
     </div>
 
     <!-- Contact & Links -->
     <div class="card" style="text-align: center; background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3); padding: 6px;">
-      <p style="font-size: 10px; color: #cbd5e1;">
-        <strong>Contact:</strong> Ilias Chrysovergis · <span style="color: #34d399;">iliachry.gr</span> · Repository: <span style="color: #38bdf8;">github.com/iliachry/sovereign-mini-datacenter</span>
+      <p style="font-size: 11px; color: #cbd5e1;">
+        <strong>Contact:</strong> Ilias Chrysovergis · <span style="color: #34d399;">iliachry.com</span> · Repository: <span style="color: #38bdf8;">github.com/iliachry/sovereign-mini-datacenter</span>
       </p>
     </div>
   </div>
 
-  <div class="slide-footer">
+  <div role="region" aria-label="Slide 44" class="slide-footer">
     <span class="logo-brand">SMDC-Agri</span>
     <span>IFS Awards 2026</span>
     <span>Slide 08 / 08</span>

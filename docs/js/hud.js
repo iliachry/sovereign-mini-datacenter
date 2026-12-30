@@ -442,10 +442,18 @@ function updateSpaceLinkPill(space) {
   el.textContent = label || 'SIMULATION';
 }
 
+let _simRngState = 0x534d4443;
+function nextSimRand() {
+  _simRngState = (_simRngState + 0x6d2b79f5) | 0;
+  let t = Math.imul(_simRngState ^ (_simRngState >>> 15), 1 | _simRngState);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
 function updateSimulatedTelemetry() {
   updateSpaceLinkPill(null);
   const baseSolar = 2660;
-  const solarVariation = Math.round(baseSolar + (Math.random() - 0.5) * 40);
+  const solarVariation = Math.round(baseSolar + (nextSimRand() - 0.5) * 40);
   const hudSolar = document.getElementById('hud-solar');
   if (hudSolar) hudSolar.textContent = `${solarVariation.toLocaleString('en-US')} W`;
 
@@ -453,7 +461,7 @@ function updateSimulatedTelemetry() {
   if (hudBat) hudBat.textContent = '88.5% (52.8V)';
 
   const hudCoolant = document.getElementById('hud-coolant');
-  const coolantTemp = (31.2 + (Math.random() - 0.5) * 0.4).toFixed(1);
+  const coolantTemp = (31.2 + (nextSimRand() - 0.5) * 0.4).toFixed(1);
   if (hudCoolant) hudCoolant.textContent = `${coolantTemp}°C`;
 }
 

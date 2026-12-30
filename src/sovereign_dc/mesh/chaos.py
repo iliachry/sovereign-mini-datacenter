@@ -50,7 +50,7 @@ class ChaosResult:
 class MeshChaosSimulator:
     """Executes controlled resilience stress-tests on sovereign cluster topologies."""
 
-    def __init__(self, node_ids: list[str] | None = None) -> None:
+    def __init__(self, node_ids: list[str] | None = None, seed: int | None = 42) -> None:
         self.node_ids: list[str] = node_ids or [
             "smdc-node-01-athens",
             "smdc-node-02-alps",
@@ -58,6 +58,7 @@ class MeshChaosSimulator:
             "smdc-node-04-orbit",
             "smdc-node-05-mobile",
         ]
+        self._rng = random.Random(seed)
 
     def simulate_split_brain_partition(self, group_a_size: int = 3) -> ChaosResult:
         """Simulates an abrupt network partition dividing nodes into two isolated groups.
@@ -193,7 +194,9 @@ class MeshChaosSimulator:
             resilience_score=100.0 if spool_success else 0.0,
         )
 
-    def simulate_packet_loss_replication(self, loss_rate: float = 0.3, max_rounds: int = 20) -> ChaosResult:
+    def simulate_packet_loss_replication(
+        self, loss_rate: float = 0.3, max_rounds: int = 20, seed: int | None = None
+    ) -> ChaosResult:
         """Simulates lossy RF links (e.g. 30% drop rate) during log replication.
 
         The leader retransmits for up to ``max_rounds`` heartbeat rounds. The scenario
@@ -204,6 +207,7 @@ class MeshChaosSimulator:
         if max_rounds < 1:
             raise ValueError(f"max_rounds must be >= 1 (got {max_rounds})")
 
+        rng = random.Random(seed) if seed is not None else self._rng
         t0 = time.perf_counter()
         cluster = RaftCluster(self.node_ids)
         leader_id = cluster.step_election(self.node_ids[0]) or self.node_ids[0]
@@ -223,7 +227,7 @@ class MeshChaosSimulator:
             rounds += 1
             for peer_id in leader.peers:
                 attempts += 1
-                if random.random() >= loss_rate:
+                if rng.random() >= loss_rate:
                     try:
                         args = leader.create_append_entries(peer_id)
                     except NotLeaderError as err:

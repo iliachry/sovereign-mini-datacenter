@@ -2,7 +2,7 @@
 
 > **Document Type**: Measured software benchmarks, vendor figures and design targets
 > **Target Audience**: System Engineers, Hardware Architects, Enterprise Evaluators & Investors
-> **Author & Lead Architect**: [Ilias Chrysovergis](https://iliachry.gr) · [Metatopia Studio](https://metatopia.gr) · License: MIT · © 2026
+> **Author & Lead Architect**: [Ilias Chrysovergis](https://iliachry.com) · [Metatopia Studio](https://metatopia.gr) · License: MIT · © 2026
 
 ---
 

@@ -164,7 +164,7 @@ def cmd_status(args):
             else:
                 print(f"  • Next Pass (AOS): {YELLOW}No pass in the next 6 hours{RESET}")
 
-    print(f"\n{BOLD}[4] Live 3D Digital Twin:{RESET} {CYAN}https://iliachry.gr/sovereign-mini-datacenter/{RESET}\n")
+    print(f"\n{BOLD}[4] Live 3D Digital Twin:{RESET} {CYAN}https://iliachry.com/sovereign-mini-datacenter/{RESET}\n")
 
 
 def cmd_audit(args):
@@ -722,7 +722,7 @@ def cmd_docs(args):
     """Prints documentation URLs or serves local 3D digital twin."""
     print(f"\n{BOLD}Sovereign Mini Datacenter v{__version__}{RESET}")
     print(f"• Repository:  {CYAN}https://github.com/iliachry/sovereign-mini-datacenter{RESET}")
-    print(f"• 3D Viewer:   {GREEN}https://iliachry.gr/sovereign-mini-datacenter/{RESET}")
+    print(f"• 3D Viewer:   {GREEN}https://iliachry.com/sovereign-mini-datacenter/{RESET}")
     print(f"• Docs & BOM:  {BOLD}hardware/COMPONENTS.md{RESET} & {BOLD}hardware/WIRING_DIAGRAM.md{RESET}\n")
 
     if getattr(args, "serve", False):
@@ -2145,24 +2145,59 @@ def _public_key_argument(value: str) -> str:
     return "".join(value.split())
 
 
+def _resolve_trusted_key(public_key_value: str | None, key_id: str | None = None) -> str:
+    """Resolve a signer's ML-DSA-87 public key from `--public-key` or `<SMDC_STATE_DIR>/trusted_keys.json`."""
+    import json
+    from pathlib import Path
+
+    from sovereign_dc.config import get_state_dir
+
+    direct_key = _public_key_argument(public_key_value) if public_key_value else ""
+    if key_id:
+        registry_path = Path(get_state_dir()) / "trusted_keys.json"
+        if not registry_path.is_file():
+            raise KeyError(f"trusted_keys registry not found at {registry_path}")
+        payload = json.loads(registry_path.read_text(encoding="utf-8"))
+        trusted_keys = payload.get("trusted_keys", payload) if isinstance(payload, dict) else {}
+        if not isinstance(trusted_keys, dict) or key_id not in trusted_keys:
+            raise KeyError(f"key_id {key_id!r} not found in {registry_path}")
+        reg_key = "".join(str(trusted_keys[key_id]).split())
+        if direct_key and direct_key.lower() != reg_key.lower():
+            raise ValueError(f"--public-key does not match trusted_keys entry for {key_id!r}")
+        return reg_key
+    if not direct_key:
+        raise ValueError("supply --public-key or --key-id")
+    return direct_key
+
+
 def cmd_app_verify(args: argparse.Namespace) -> int:
     """Verify a ``.smdc-app`` package against a public key the caller already trusts.
 
     Exits 0 only when the archive matches its sidecar (SHA-256, size) and the sidecar's
-    ML-DSA-87 signature was made by exactly the given key. The key inside the sidecar is
-    never trusted by itself. This is the only verification entry point: no installer calls
-    it, so a package is verified only when someone runs this command (or
-    ``sovereign_dc.enterprise.verify_package``).
+    ML-DSA-87 signature was made by exactly the given key or a ``trusted_keys.json`` entry.
+    The key inside the sidecar is never trusted by itself.
     """
     from sovereign_dc.enterprise.manager import verify_package
 
     print(f"\n{BOLD}{CYAN}=== Sovereign Mini Datacenter — Verify Enterprise Application Package ==={RESET}\n")
-    ok, reason = verify_package(args.package, _public_key_argument(args.public_key), sidecar_path=args.sidecar)
+    pkg_path = args.package
+    sidecar_arg = args.sidecar
+    pub_arg = getattr(args, "public_key", None)
+    key_id_arg = getattr(args, "key_id", None)
+    if not pub_arg and not key_id_arg:
+        print(f"  {RED}✖ Supply --public-key or --key-id.{RESET}\n")
+        return 2
+    try:
+        trusted_pubkey = _resolve_trusted_key(pub_arg, key_id_arg)
+    except (KeyError, ValueError, OSError) as exc:
+        print(f"  {RED}✖ {pkg_path}: NOT verified: {exc}{RESET}\n")
+        return 1
+    ok, reason = verify_package(pkg_path, trusted_pubkey, sidecar_path=sidecar_arg)
     if ok:
-        print(f"  {GREEN}✔ {args.package}: archive matches its sidecar and the ML-DSA-87 signature is valid{RESET}")
-        print("    for the public key you supplied. Whether that key belongs to the publisher is yours to establish.\n")
+        print(f"  {GREEN}✔ {pkg_path}: archive matches its sidecar and the ML-DSA-87 signature is valid{RESET}")
+        print("    for the trusted public key. Whether that key belongs to the publisher is yours to establish.\n")
         return 0
-    print(f"  {RED}✖ {args.package}: NOT verified: {reason}{RESET}\n")
+    print(f"  {RED}✖ {pkg_path}: NOT verified: {reason}{RESET}\n")
     return 1
 
 
@@ -2793,9 +2828,16 @@ def main():
     p_app_verify.add_argument("package", help="Path to the .smdc-app archive (its sidecar is <package>.sig)")
     p_app_verify.add_argument(
         "--public-key",
-        required=True,
+        required=False,
+        default=None,
         help="Trusted ML-DSA-87 public key of the signer: hex text, or a file containing it. "
         "Obtain it from the signer over a trusted channel, not from the package being verified.",
+    )
+    p_app_verify.add_argument(
+        "--key-id",
+        required=False,
+        default=None,
+        help="Look up the signer's ML-DSA-87 public key by key ID in <SMDC_STATE_DIR>/trusted_keys.json.",
     )
     p_app_verify.add_argument("--sidecar", default=None, help="Signature sidecar path (default: <package>.sig)")
     p_app_verify.set_defaults(func=cmd_app_verify)
@@ -2808,8 +2850,15 @@ def main():
     p_verify.add_argument("package", help="Path to the .smdc-app archive (its sidecar is <package>.sig)")
     p_verify.add_argument(
         "--public-key",
-        required=True,
+        required=False,
+        default=None,
         help="Trusted ML-DSA-87 public key of the signer: hex text, or a file containing it",
+    )
+    p_verify.add_argument(
+        "--key-id",
+        required=False,
+        default=None,
+        help="Look up the signer's ML-DSA-87 public key by key ID in <SMDC_STATE_DIR>/trusted_keys.json.",
     )
     p_verify.add_argument("--sidecar", default=None, help="Signature sidecar path (default: <package>.sig)")
     p_verify.set_defaults(func=cmd_app_verify)

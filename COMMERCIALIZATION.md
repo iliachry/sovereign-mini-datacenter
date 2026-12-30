@@ -2,7 +2,7 @@
 
 > **Document Type**: Executive Whitepaper, Commercialization Strategy & Financial Model  
 > **Target Audience**: Institutional Venture Capital, DeepTech / Dual-Use Funds (NATO DIANA / EIC), Sovereign Wealth & CleanTech Investors  
-> **Author & Lead Architect**: [Ilias Chrysovergis](https://iliachry.gr) · [Metatopia Studio](https://metatopia.gr) · License: MIT · © 2026
+> **Author & Lead Architect**: [Ilias Chrysovergis](https://iliachry.com) · [Metatopia Studio](https://metatopia.gr) · License: MIT · © 2026
 
 ---
 
@@ -127,7 +127,7 @@ $$
 > [!TIP]
 > **Key Investor Metric (TCO-table scenario)**: Against the cloud + diesel alternative above (\$12,000 capex and about \$3,000/month of running costs), the customer recovers the additional hardware investment in **about 7.0 months**, saving **\$81,336 (67.8%)** over a 3-year operating lifecycle while gaining 100% data sovereignty and battery-backed resilience to grid blackouts.
 
-**Two payback figures, two scenarios.** The 7.0 months above is specific to this table: the alternative carries \$12,000 of its own capex (so only the \$19,500 difference has to be recovered) and \$108,000 of recurring costs over 3 years (\$3,000/month). The [interactive calculator](https://iliachry.gr/sovereign-mini-datacenter/) on the project website opens on a more conservative default: \$2,500/month of cloud spend plus the grid energy the array displaces at \$0.35/kWh, with no capex on the alternative side, so the full \$31,500 has to be recovered from about \$2,420/month of net savings, which gives **13.0 months**. Move its sliders to model any other case; neither figure is a measured customer result.
+**Two payback figures, two scenarios.** The 7.0 months above is specific to this table: the alternative carries \$12,000 of its own capex (so only the \$19,500 difference has to be recovered) and \$108,000 of recurring costs over 3 years (\$3,000/month). The [interactive calculator](https://iliachry.com/sovereign-mini-datacenter/) on the project website opens on a more conservative default: \$2,500/month of cloud spend plus the grid energy the array displaces at \$0.35/kWh, with no capex on the alternative side, so the full \$31,500 has to be recovered from about \$2,420/month of net savings, which gives **13.0 months**. Move its sliders to model any other case; neither figure is a measured customer result.
 
 ---
 
@@ -217,7 +217,7 @@ Slide 06: Unit Economics ───── 67.8% 3-Year TCO Savings ($81.3k saved 
                                $12k-capex cloud + diesel alternative of the TCO table; the website
                                calculator's $2,500/mo cloud-only default gives 13.0 mo)
 Slide 07: Business Model ───── Turnkey Hardware ($31.5k) + Sovereign SaaS ($199/node/mo)
-Slide 08: Traction & Code ──── 1495 Automated Tests, 92.9% Coverage, Ready-to-Deploy Stacks
+Slide 08: Traction & Code ──── 1509 Automated Tests, 92.9% Coverage, Ready-to-Deploy Stacks
 Slide 09: Technology Moat ──── Space DTN (RFC 9171), Energy Load-Shedder, PQC Signatures
 Slide 10: Financials ───────── $1.78M Y1 -> $23.95M Y3 -> $161.25M Y5 (4.7% EBITDA in Y5, scenario)
 Slide 11: Team & Advisory ──── Metatopia Studio: DeepTech Systems, AI & Embedded Engineers
@@ -229,8 +229,8 @@ Slide 12: The Ask ──────────── $2.5M Seed Round to scale
 ## 9. Contact & Investment Inquiries
 
 - **Primary Contact**: Ilias Chrysovergis, Founder & Lead Architect
-- **Website / Portfolio**: [iliachry.gr](https://iliachry.gr)
+- **Website / Portfolio**: [iliachry.com](https://iliachry.com)
 - **Studio**: Metatopia Studio (`https://metatopia.gr`)
 - **Email**: `ilias@metatopia.gr`
 - **Repository**: [github.com/iliachry/sovereign-mini-datacenter](https://github.com/iliachry/sovereign-mini-datacenter)
-- **Live 3D Digital Twin**: [iliachry.gr/sovereign-mini-datacenter/](https://iliachry.gr/sovereign-mini-datacenter/)
+- **Live 3D Digital Twin**: [iliachry.com/sovereign-mini-datacenter/](https://iliachry.com/sovereign-mini-datacenter/)

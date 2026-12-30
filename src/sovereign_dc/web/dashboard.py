@@ -49,10 +49,12 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sovereign Mini Datacenter — Operations Control Center</title>
+  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
+      color-scheme: dark;
       --bg: #030712;
       --card-bg: rgba(15, 23, 42, 0.75);
       --border: rgba(51, 65, 85, 0.6);
@@ -88,7 +90,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       gap: 12px;
     }
     .logo-icon {
-      font-size: 28px;
+      font-size: 24px;
     }
     h1 { font-size: 24px; font-weight: 700; }
     .badge {
@@ -128,6 +130,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     }
     .metric-value {
       font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
       font-size: 32px;
       font-weight: 700;
       color: var(--text);
@@ -166,6 +169,12 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       margin-top: 32px;
     }
     .footer a { color: var(--accent-blue); text-decoration: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -178,11 +187,12 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       </div>
     </div>
     <div style="display: flex; gap: 10px; align-items: center;">
-      <span class="badge" id="live-indicator">● LIVE TELEMETRY</span>
+      <span class="badge" id="live-indicator" aria-live="polite">● LIVE TELEMETRY</span>
       <span class="badge" style="background: rgba(192, 132, 252, 0.15); border-color: var(--accent-purple); color: var(--accent-purple);" id="pqc-badge">PQC ML-DSA-65</span>
     </div>
   </div>
 
+  <main role="main" aria-label="Operations Telemetry Grid">
   <div class="grid">
     <!-- Card 1: Energy & Battery -->
     <div class="card">
@@ -260,10 +270,12 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     </div>
   </div>
 
+  </main>
+
   <div class="footer">
     Sovereign Mini Datacenter v<span id="smdc-version"></span> •
     <a href="https://github.com/iliachry/sovereign-mini-datacenter" target="_blank">GitHub Repository</a> •
-    <a href="https://iliachry.gr/sovereign-mini-datacenter/" target="_blank">3D WebGL Digital Twin</a>
+    <a href="https://iliachry.com/sovereign-mini-datacenter/" target="_blank">3D WebGL Digital Twin</a>
   </div>
 
   <script>

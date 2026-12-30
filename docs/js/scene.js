@@ -121,14 +121,22 @@ function setupEnvironment() {
   edge.position.set(0, -199, 0);
   scene.add(edge);
 
+  // Deterministic PRNG (Mulberry32) for hermetic starfield layout
+  let _seed = 0x534d4443;
+  const _rand = () => {
+    _seed = (_seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(_seed ^ (_seed >>> 15), 1 | _seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
   // Starfield Particle System with Rich Twinkling Stars
   const starGeom = new THREE.BufferGeometry();
   const starCount = 2000;
   const starPos = new Float32Array(starCount * 3);
   for (let i = 0; i < starCount * 3; i += 3) {
-    starPos[i] = (Math.random() - 0.5) * 9000;
-    starPos[i + 1] = Math.random() * 4500 + 40;
-    starPos[i + 2] = (Math.random() - 0.5) * 9000;
+    starPos[i] = (_rand() - 0.5) * 9000;
+    starPos[i + 1] = _rand() * 4500 + 40;
+    starPos[i + 2] = (_rand() - 0.5) * 9000;
   }
   starGeom.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
   const starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 4, transparent: true, opacity: 0.65 });

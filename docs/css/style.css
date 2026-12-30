@@ -4,6 +4,7 @@
    ==================================================================== */
 
 :root {
+  color-scheme: dark;
   --bg: #030712;
   --bg-translucent: rgba(3, 7, 18, 0.85);
   --panel-bg: rgba(15, 23, 42, 0.78);
@@ -29,13 +30,16 @@
   --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-full: 9999px;
-
   --shadow-panel: 0 10px 30px -5px rgba(0, 0, 0, 0.6), 0 0 1px 1px rgba(255, 255, 255, 0.05);
   --shadow-glow: 0 0 20px rgba(16, 185, 129, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 * {
@@ -86,7 +90,7 @@ html, body {
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--panel-border);
   box-shadow: var(--shadow-panel);
-  border-radius: var(--radius-lg);
+  border-radius: 16px;
 }
 
 /* Top Navigation Bar */
@@ -99,7 +103,7 @@ html, body {
   align-items: center;
   gap: 16px;
   padding: 10px 18px;
-  border-radius: var(--radius-full);
+  border-radius: 9999px;
 }
 
 .brand-section {
@@ -112,7 +116,7 @@ html, body {
 .brand-icon {
   width: 32px;
   height: 32px;
-  border-radius: var(--radius-sm);
+  border-radius: 4px;
   background: linear-gradient(135deg, var(--accent-emerald), var(--accent-sky));
   display: flex;
   align-items: center;
@@ -132,7 +136,7 @@ html, body {
 }
 
 .brand-title h1 {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.3px;
   color: #fff;
@@ -165,7 +169,7 @@ html, body {
   background: rgba(15, 23, 42, 0.6);
   border: 1px solid rgba(51, 65, 85, 0.4);
   padding: 4px 10px;
-  border-radius: var(--radius-full);
+  border-radius: 9999px;
   font-family: var(--font-mono);
   font-size: 11px;
   white-space: nowrap;
@@ -180,7 +184,7 @@ html, body {
 .telem-dot {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: 9999px;
   background: var(--accent-emerald);
   box-shadow: 0 0 6px var(--accent-emerald);
   animation: pulseDot 2s infinite;
@@ -214,6 +218,7 @@ html, body {
 .telem-val {
   color: #fff;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Top Right Actions */
@@ -229,7 +234,7 @@ html, body {
   border: 1px solid var(--panel-border);
   color: var(--text-main);
   padding: 6px 12px;
-  border-radius: var(--radius-full);
+  border-radius: 9999px;
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 600;
@@ -290,7 +295,7 @@ html, body {
   border: 1px solid rgba(51, 65, 85, 0.3);
   color: var(--text-muted);
   padding: 8px 12px;
-  border-radius: var(--radius-md);
+  border-radius: 8px;
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 600;
@@ -316,7 +321,7 @@ html, body {
 }
 
 .layer-btn .badge {
-  font-size: 10px;
+  font-size: 11px;
   font-family: var(--font-mono);
   padding: 2px 6px;
   border-radius: 4px;
@@ -349,7 +354,7 @@ input[type=range] {
   width: 100%;
   height: 5px;
   background: rgba(51, 65, 85, 0.6);
-  border-radius: var(--radius-full);
+  border-radius: 9999px;
   outline: none;
 }
 
@@ -358,7 +363,7 @@ input[type=range]::-webkit-slider-thumb {
   appearance: none;
   width: 14px;
   height: 14px;
-  border-radius: 50%;
+  border-radius: 9999px;
   background: var(--accent-emerald);
   cursor: pointer;
   box-shadow: 0 0 8px var(--accent-emerald);
@@ -386,7 +391,7 @@ input[type=range]::-webkit-slider-thumb:hover {
 .inspector-card {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: var(--radius-md);
+  border-radius: 8px;
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -407,7 +412,7 @@ input[type=range]::-webkit-slider-thumb:hover {
 
 .comp-badge {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 4px;
@@ -445,6 +450,7 @@ input[type=range]::-webkit-slider-thumb:hover {
 .spec-val {
   color: #fff;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Bottom Camera Navigation Dock */
@@ -456,7 +462,7 @@ input[type=range]::-webkit-slider-thumb:hover {
   align-items: center;
   gap: 6px;
   padding: 6px 10px;
-  border-radius: var(--radius-full);
+  border-radius: 9999px;
 }
 
 .cam-pill {
@@ -467,7 +473,7 @@ input[type=range]::-webkit-slider-thumb:hover {
   font-size: 12px;
   font-weight: 600;
   padding: 6px 12px;
-  border-radius: var(--radius-full);
+  border-radius: 9999px;
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
@@ -525,7 +531,7 @@ input[type=range]::-webkit-slider-thumb:hover {
   height: 48px;
   border: 3px solid rgba(16, 185, 129, 0.15);
   border-top-color: var(--accent-emerald);
-  border-radius: 50%;
+  border-radius: 9999px;
   animation: spin 1s linear infinite;
 }
 
@@ -550,6 +556,14 @@ input[type=range]::-webkit-slider-thumb:hover {
   .inspector-panel {
     display: none;
   }
+  .footer-info {
+    display: none;
+  }
+  .camera-dock {
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
   .telemetry-ribbon {
     max-width: 320px;
   }
@@ -560,6 +574,6 @@ input[type=range]::-webkit-slider-thumb:hover {
     display: none;
   }
   .top-navbar {
-    border-radius: var(--radius-lg);
+    border-radius: 16px;
   }
 }

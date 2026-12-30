@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sovereign Mini Datacenter — 3D Infrastructure Digital Twin & NOC Console</title>
+  <link rel="icon" href="data:,">
   <meta name="description" content="Open-source, self-powered, solar-backed micro-datacenter stack with air-cooled AI nodes, a liquid-cooled host, on-premise AI, space DTN satellite routing, and a WireGuard mesh VPN with post-quantum package signatures.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,7 +123,7 @@
         <span>Exploded Assembly</span>
         <span id="val-explode">0%</span>
       </div>
-      <input type="range" id="slider-explode" min="0" max="100" value="0">
+      <input type="range" id="slider-explode" aria-label="Exploded Assembly Percentage" min="0" max="100" value="0">
     </div>
 
     <!-- Sun Elevation Slider -->
@@ -131,7 +132,7 @@
         <span>☀️ Sun Elevation</span>
         <span id="val-sun" style="color:var(--accent-emerald);">65° (2,973W)</span>
       </div>
-      <input type="range" id="slider-sun" min="0" max="90" value="65">
+      <input type="range" id="slider-sun" aria-label="Sun Elevation Degrees" min="0" max="90" value="65">
     </div>
   </aside>
 
@@ -184,36 +185,36 @@
 
   <!-- Footer Attribution -->
   <div class="overlay footer-info interactive">
-    Developed by <a href="https://metatopia.gr" target="_blank">Metatopia Studio</a> (Author: <a href="https://iliachry.gr" target="_blank">Ilias Chrysovergis</a>) · Open Source under MIT License · <a href="https://github.com/iliachry/sovereign-mini-datacenter" target="_blank">GitHub</a>
+    Developed by <a href="https://metatopia.gr" target="_blank">Metatopia Studio</a> (Author: <a href="https://iliachry.com" target="_blank">Ilias Chrysovergis</a>) · Open Source under MIT License · <a href="https://github.com/iliachry/sovereign-mini-datacenter" target="_blank">GitHub</a>
   </div>
 
   <!-- ================= MODALS ================= -->
 
   <!-- 1. Off-Grid Sizing Configurator Modal -->
-  <div class="modal-overlay" id="modal-sizing">
+  <div class="modal-overlay" id="modal-sizing" role="dialog" aria-modal="true" aria-labelledby="modal-sizing-title">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title">
+        <div class="modal-title" id="modal-sizing-title">
           <span>🧮 Off-Grid Sizing & Cost Configurator</span>
         </div>
-        <button class="close-btn modal-close">✕</button>
+        <button class="close-btn modal-close" aria-label="Close modal">✕</button>
       </div>
       <div class="modal-body">
         <div class="control-slider-group">
           <div class="slider-label-row"><span>Compute Nodes (DGX):</span><span id="calc-val-nodes">2 Nodes (256 GB unified)</span></div>
-          <input type="range" id="calc-nodes" min="1" max="4" value="2">
+          <input type="range" id="calc-nodes" aria-label="Compute Nodes" min="1" max="4" value="2">
         </div>
         <div class="control-slider-group">
           <div class="slider-label-row"><span>Daily GPU Load:</span><span id="calc-val-hours">12 hrs/day</span></div>
-          <input type="range" id="calc-hours" min="2" max="24" step="2" value="12">
+          <input type="range" id="calc-hours" aria-label="Daily GPU Load Hours" min="2" max="24" step="2" value="12">
         </div>
         <div class="control-slider-group">
           <div class="slider-label-row"><span>LiFePO4 Battery Bank:</span><span id="calc-val-battery" style="color:var(--accent-amber);">10.24 kWh (2x 48V)</span></div>
-          <input type="range" id="calc-battery" min="1" max="4" value="2">
+          <input type="range" id="calc-battery" aria-label="LiFePO4 Battery Bank" min="1" max="4" value="2">
         </div>
         <div class="control-slider-group">
           <div class="slider-label-row"><span>Solar PV Array:</span><span id="calc-val-solar" style="color:var(--accent-emerald);">3,280W (8x 410W)</span></div>
-          <input type="range" id="calc-solar" min="4" max="16" step="4" value="8">
+          <input type="range" id="calc-solar" aria-label="Solar PV Array" min="4" max="16" step="4" value="8">
         </div>
 
         <div class="metric-grid-4">
@@ -232,26 +233,26 @@
   </div>
 
   <!-- 2. Investor ROI & TCO Model Modal -->
-  <div class="modal-overlay" id="modal-investor">
+  <div class="modal-overlay" id="modal-investor" role="dialog" aria-modal="true" aria-labelledby="modal-investor-title">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title">
+        <div class="modal-title" id="modal-investor-title">
           <span>💰 Investor ROI & 3-Year TCO Simulator</span>
         </div>
-        <button class="close-btn modal-close">✕</button>
+        <button class="close-btn modal-close" aria-label="Close modal">✕</button>
       </div>
       <div class="modal-body">
         <div class="control-slider-group">
           <div class="slider-label-row"><span>Cloud GPU / AI Spend:</span><span id="roi-val-cloud">$2,500 / mo</span></div>
-          <input type="range" id="roi-cloud-spend" min="500" max="15000" step="250" value="2500">
+          <input type="range" id="roi-cloud-spend" aria-label="Cloud GPU and AI Spend" min="500" max="15000" step="250" value="2500">
         </div>
         <div class="control-slider-group">
           <div class="slider-label-row"><span>Grid / Diesel Electricity Rate:</span><span id="roi-val-grid" style="color:var(--accent-amber);">$0.35 / kWh</span></div>
-          <input type="range" id="roi-grid-rate" min="0.15" max="0.85" step="0.05" value="0.35">
+          <input type="range" id="roi-grid-rate" aria-label="Grid or Diesel Electricity Rate" min="0.15" max="0.85" step="0.05" value="0.35">
         </div>
         <div class="control-slider-group">
           <div class="slider-label-row"><span>Deployed Nodes in Swarm:</span><span id="roi-val-nodes" style="color:var(--accent-sky);">1 Node (Turnkey)</span></div>
-          <input type="range" id="roi-nodes" min="1" max="25" step="1" value="1">
+          <input type="range" id="roi-nodes" aria-label="Deployed Nodes in Swarm" min="1" max="25" step="1" value="1">
         </div>
 
         <div class="metric-grid-4">
@@ -282,20 +283,20 @@
   </div>
 
   <!-- 3. Interactive Cyber Terminal Modal -->
-  <div class="modal-overlay" id="modal-terminal">
+  <div class="modal-overlay" id="modal-terminal" role="dialog" aria-modal="true" aria-labelledby="modal-terminal-title">
     <div class="terminal-card">
       <div class="modal-header">
-        <div class="modal-title">
+        <div class="modal-title" id="modal-terminal-title">
           <span>💻 smdc CLI Demo Terminal (simulated)</span>
         </div>
-        <button class="close-btn modal-close">✕</button>
+        <button class="close-btn modal-close" aria-label="Close modal">✕</button>
       </div>
       <div class="term-screen" id="term-output">Sovereign Mini Datacenter demo terminal (simulated; not connected to a node).
 Output is canned sample data. Type '<span class="term-line-cyan">help</span>', '<span class="term-line-cyan">smdc status</span>', '<span class="term-line-cyan">smdc economy wallet</span>', '<span class="term-line-cyan">smdc economy market</span>', '<span class="term-line-cyan">smdc space passes</span>', or '<span class="term-line-cyan">smdc audit</span>'.
 </div>
       <div class="term-input-row">
         <span class="term-prompt">smdc$</span>
-        <input type="text" id="term-cmd-input" class="term-input-field" placeholder="Type command and press Enter...">
+        <input type="text" id="term-cmd-input" class="term-input-field" aria-label="Simulated smdc CLI command input" placeholder="Type command and press Enter...">
       </div>
     </div>
   </div>

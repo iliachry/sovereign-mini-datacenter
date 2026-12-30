@@ -89,11 +89,13 @@ class RaftNode:
         peers: list[str] | None = None,
         election_timeout_range: tuple[float, float] = (0.15, 0.30),
         heartbeat_interval: float = 0.05,
+        seed: int | None = 42,
     ) -> None:
         self.node_id: str = node_id
         self.peers: list[str] = peers or []
         self.election_timeout_range: tuple[float, float] = election_timeout_range
         self.heartbeat_interval: float = heartbeat_interval
+        self._rng = random.Random(seed)
 
         # Persistent state on all nodes
         self.current_term: int = 0
@@ -117,7 +119,7 @@ class RaftNode:
         self.dtn_spool_fallback: bool = False
 
     def _random_election_timeout(self) -> float:
-        return random.uniform(*self.election_timeout_range)
+        return self._rng.uniform(*self.election_timeout_range)
 
     def reset_election_timeout(self) -> None:
         """Reset election countdown timer."""

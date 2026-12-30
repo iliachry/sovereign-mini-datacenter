@@ -1,10 +1,10 @@
 # Sovereign Mini Datacenter
 
-![Sovereign Mini Datacenter 3D Render](cad/render.jpg)
+![Sovereign Mini Datacenter 3D Render](https://raw.githubusercontent.com/iliachry/sovereign-mini-datacenter/main/cad/render.jpg)
 
 **Sovereign Mini Datacenter** is a self-powered, solar-backed micro-datacenter stack with air-cooled AI nodes and a liquid-cooled host, designed for **complete data and computational sovereignty**. Run your own private AI with semantic RAG, Git hosting, project management, file cloud, email server, password vault, and private WireGuard mesh VPN — fully off-grid capable.
 
-Developed by **[Metatopia Studio](https://metatopia.gr)** · Author & Lead Architect: **[Ilias Chrysovergis](https://iliachry.gr)** · License: MIT · © 2026
+Developed by **[Metatopia Studio](https://metatopia.gr)** · Author & Lead Architect: **[Ilias Chrysovergis](https://iliachry.com)** · License: MIT · © 2026
 
 [![CI & Quality Gates](https://github.com/iliachry/sovereign-mini-datacenter/actions/workflows/ci.yml/badge.svg)](https://github.com/iliachry/sovereign-mini-datacenter/actions/workflows/ci.yml)
 [![Quality Gate](https://img.shields.io/badge/Quality%20Gate-Strict%20Enforcement%20(92.9%25%20Cov)-10b981?style=flat&logo=githubactions)](https://github.com/iliachry/sovereign-mini-datacenter/actions/workflows/ci.yml)
@@ -13,7 +13,7 @@ Developed by **[Metatopia Studio](https://metatopia.gr)** · Author & Lead Archi
 [![Benchmarks](https://img.shields.io/badge/Benchmarks-Measured%20vs%20Design%20Targets-06b6d4?style=flat)](BENCHMARKS.md)
 [![Compliance](https://img.shields.io/badge/Security-Control%20Mapping%20(not%20certified)-ec4899?style=flat)](COMPLIANCE.md)
 [![OpenTofu / Terraform](https://img.shields.io/badge/IaC-OpenTofu%20%26%20Terraform-844fba?style=flat&logo=opentofu)](terraform/README.md)
-[![3D WebGL Viewer](https://img.shields.io/badge/3D%20CAD%20Viewer-Live%20Demo-10b981?style=flat&logo=three.js)](https://iliachry.gr/sovereign-mini-datacenter/)
+[![3D WebGL Viewer](https://img.shields.io/badge/3D%20CAD%20Viewer-Live%20Demo-10b981?style=flat&logo=three.js)](https://iliachry.com/sovereign-mini-datacenter/)
 [![AI Agents Guide](https://img.shields.io/badge/AI%20Agents-Engineering%20Playbook-6366f1?style=flat)](AGENTS.md)
 [![Architecture](https://img.shields.io/badge/Architecture-Autonomous%20Mesh-3b82f6?style=flat)](ARCHITECTURE.md)
 
@@ -28,7 +28,7 @@ Developed by **[Metatopia Studio](https://metatopia.gr)** · Author & Lead Archi
 | **🏗️ Terraform & OpenTofu IaC** | Bare-metal Talos Linux, Proxmox VE GPU passthrough, WireGuard mesh, and automated Helm bootstrapping | [**`terraform/README.md`**](terraform/README.md) |
 | **⚡ Benchmarks: Measured vs. Design Targets** | Measured on a development machine (Mac mini M4, 2026-11-14): 18.9 to 19.5 tokens/s for `qwen2.5-coder:7b` on Ollama, about 2,100 DTN bundles/s into the spool, and the load-shedding software path in simulation. No run on the DGX Spark reference hardware is documented, and Qdrant latency has not been measured; hardware reaction times and link figures are labelled design targets | [**`BENCHMARKS.md`**](BENCHMARKS.md) |
 | **🛡️ Security Controls & Compliance Mapping** | Self-assessment, not a certification: which controls ship today (edge TLS, optional WireGuard VPN, encrypted backups, ML-DSA signatures) and which are planned (mutual TLS, TPM-sealed keys, Secure Boot, encrypted DTN bundles), mapped to SOC 2, ISO 27001 and NIST 800-53 | [**`COMPLIANCE.md`**](COMPLIANCE.md) |
-| **🌐 Interactive Digital Twin & ROI Simulator** | 3D WebGL CAD visualizer, live subsystem explorer, and **interactive investor TCO calculator** | [**Live 3D WebGL Viewer**](https://iliachry.gr/sovereign-mini-datacenter/) |
+| **🌐 Interactive Digital Twin & ROI Simulator** | 3D WebGL CAD visualizer, live subsystem explorer, and **interactive investor TCO calculator** | [**Live 3D WebGL Viewer**](https://iliachry.com/sovereign-mini-datacenter/) |
 | **🏛️ Autonomous Sovereign Mesh Architecture** | 7-Layer protocol stacks, multi-spectral communication fabric, delay-tolerant space networking (RFC 9171) | [**`ARCHITECTURE.md`**](ARCHITECTURE.md) |
 
 ---
@@ -36,7 +36,7 @@ Developed by **[Metatopia Studio](https://metatopia.gr)** · Author & Lead Archi
 ## 🌐 Live Interactive 3D Viewer & TCO Simulator
 
 Inspect the 9U 19" chassis, rails, liquid-cooling loop, space DTN antenna, and run live TCO/payback calculations:
-👉 **[Open 3D WebGL CAD Viewer & ROI Simulator](https://iliachry.gr/sovereign-mini-datacenter/)**
+👉 **[Open 3D WebGL CAD Viewer & ROI Simulator](https://iliachry.com/sovereign-mini-datacenter/)**
 
 ---
 
@@ -165,7 +165,7 @@ sovereign-mini-datacenter/
 │   ├── MANUFACTURING_GUIDE.md   # Laser cut, CNC bend, and assembly instructions
 │   └── render.jpg               # Photorealistic 3D product render
 ├── docs/                        # Interactive Three.js WebGL Digital Twin (ES Modules) & GitHub Pages
-├── tests/                       # 1495 automated unit & integration tests (92.9% coverage)
+├── tests/                       # 1509 automated unit & integration tests (92.9% coverage)
 └── .github/
     └── workflows/
         ├── ci.yml               # Complete CI pipeline + Pytest + GitHub Pages deploy
@@ -252,7 +252,7 @@ smdc space queue
 smdc deploy --all
 ```
 
-> **Dashboard access (`smdc dashboard`)**: the server binds `127.0.0.1` unless `--host` or `SMDC_DASHBOARD_HOST` says otherwise. Set `SMDC_DASHBOARD_TOKEN` before exposing it: control POSTs then require `Authorization: Bearer <token>`, and so do the JSON and SSE read endpoints for any non-local client (the SSE stream also accepts `?token=`); without a token, control POSTs are accepted only from a local, non-proxied client (loopback TCP peer and no `X-Forwarded-For` / `Forwarded` / `X-Real-IP` / `Via` header), so neither a remote client nor one relayed by a same-host reverse proxy can control the node, but both can still read `/api/status`. **DNS-rebinding defence:** a request counts as local only if its `Host` header names a loopback host (`localhost`, `127.0.0.0/8`, `[::1]`) or a name listed in `SMDC_DASHBOARD_ALLOWED_HOSTS` (comma-separated host names, for a node you open by name, e.g. `SMDC_DASHBOARD_ALLOWED_HOSTS=smdc.lan,node1.example.org`). A request whose `Host` is neither of those nor the bound address (on a wildcard bind such as `0.0.0.0`: any IP literal) is served the JSON and SSE endpoints only with a valid token; without one, reads get HTTP 421 and control POSTs 403 when no token is configured, and both get 401 when a token is configured. So reach a tokenless node by IP address or list its name; `/health` and the page itself stay open. The rack-door and PDU-outlet controls change a **digital shadow** only: this package ships no door or PDU driver, so their responses and the `hardware` section of `/api/status` say `"actuated": false, "simulated": true`, and in hardware mode (`HAL_MODE=hardware`) they are refused with HTTP 501 until an integration registers an actuator backend (`sovereign_dc.web.dashboard.register_actuator`). `hardware.fan_rpm` is an estimate from coolant temperature and load (`"fan_rpm_estimated": true`), not a tachometer reading, and a quantity the telemetry source did not report is `null`, never a nominal value. Browser pages from other origins get no CORS access unless they are loopback origins or listed in `SMDC_CORS_ORIGIN` (comma-separated origins, or `*`), for example `SMDC_CORS_ORIGIN=https://iliachry.gr` to let the hosted 3D twin shadow a node opened as `?node=<node url>&token=<token>`.
+> **Dashboard access (`smdc dashboard`)**: the server binds `127.0.0.1` unless `--host` or `SMDC_DASHBOARD_HOST` says otherwise. Set `SMDC_DASHBOARD_TOKEN` before exposing it: control POSTs then require `Authorization: Bearer <token>`, and so do the JSON and SSE read endpoints for any non-local client (the SSE stream also accepts `?token=`); without a token, control POSTs are accepted only from a local, non-proxied client (loopback TCP peer and no `X-Forwarded-For` / `Forwarded` / `X-Real-IP` / `Via` header), so neither a remote client nor one relayed by a same-host reverse proxy can control the node, but both can still read `/api/status`. **DNS-rebinding defence:** a request counts as local only if its `Host` header names a loopback host (`localhost`, `127.0.0.0/8`, `[::1]`) or a name listed in `SMDC_DASHBOARD_ALLOWED_HOSTS` (comma-separated host names, for a node you open by name, e.g. `SMDC_DASHBOARD_ALLOWED_HOSTS=smdc.lan,node1.example.org`). A request whose `Host` is neither of those nor the bound address (on a wildcard bind such as `0.0.0.0`: any IP literal) is served the JSON and SSE endpoints only with a valid token; without one, reads get HTTP 421 and control POSTs 403 when no token is configured, and both get 401 when a token is configured. So reach a tokenless node by IP address or list its name; `/health` and the page itself stay open. The rack-door and PDU-outlet controls change a **digital shadow** only: this package ships no door or PDU driver, so their responses and the `hardware` section of `/api/status` say `"actuated": false, "simulated": true`, and in hardware mode (`HAL_MODE=hardware`) they are refused with HTTP 501 until an integration registers an actuator backend (`sovereign_dc.web.dashboard.register_actuator`). `hardware.fan_rpm` is an estimate from coolant temperature and load (`"fan_rpm_estimated": true`), not a tachometer reading, and a quantity the telemetry source did not report is `null`, never a nominal value. Browser pages from other origins get no CORS access unless they are loopback origins or listed in `SMDC_CORS_ORIGIN` (comma-separated origins, or `*`), for example `SMDC_CORS_ORIGIN=https://iliachry.com` to let the hosted 3D twin shadow a node opened as `?node=<node url>&token=<token>`.
 
 > **State and configuration**
 > - **`SMDC_STATE_DIR`** (default `~/.smdc`, mode 0700) holds wallets, ledgers, node keys and, by default, the DTN spool `dtn_spool.db` (override: `DTN_DB_PATH`), the technician alert log `sovereign_logs/technician_notifications.jsonl` (override the directory: `SOVEREIGN_LOG_DIR`) and the sentinel mode file `sovereign_mode` (override: `SOVEREIGN_MODE_FILE`). Nothing defaults to shared `/tmp` any more. A spool left by an older release at `/tmp/dtn_spool.db` keeps being used until `<state dir>/dtn_spool.db` exists, but only if it is a regular file owned by you and not group/world-writable; move it into the state directory to keep it across reboots.
@@ -288,7 +288,7 @@ smdc deploy --all
 * **What is and is not implemented:** [`COMPLIANCE.md`](COMPLIANCE.md) lists every security control with its status. In short: HTTPS at the edge, an optional WireGuard VPN, encrypted backups and ML-DSA signatures exist; mutual TLS, single sign-on, TPM-sealed disk keys, Secure Boot and encrypted DTN bundles are planned and not implemented. The project holds no SOC 2, ISO 27001 or FIPS certification.
 
 ### 4. 🧮 Interactive 3D Sizing & Cost Configurator
-* Live WebGL sizing calculator on **[https://iliachry.gr/sovereign-mini-datacenter/](https://iliachry.gr/sovereign-mini-datacenter/)** simulating daily kWh draw, solar harvest, zero-sun battery autonomy, and dynamic BOM cost with one-click CSV export.
+* Live WebGL sizing calculator on **[https://iliachry.com/sovereign-mini-datacenter/](https://iliachry.com/sovereign-mini-datacenter/)** simulating daily kWh draw, solar harvest, zero-sun battery autonomy, and dynamic BOM cost with one-click CSV export.
 
 ### 5. 🌐 Multi-Node Sovereign Mesh (`software/mesh/`)
 * **Peer reachability monitor (`mesh_sync.py`):** loads the peer list from the cluster YAML and probes each OTHER peer's exporter (`http://<wireguard_ip>:9101/metrics`; every peer except the node's own `NODE_ID`, default `smdc-dgx-01`) once per `MESH_POLL_INTERVAL_SECONDS`, logging which peers answer. It transfers no data: state, repository and backup synchronisation between sites is not implemented.
@@ -526,7 +526,7 @@ See [`terraform/README.md`](terraform/README.md) for full module documentation a
 ---
 
 ## 🛡️ Quality Gates & Automated Tests
-The project enforces strict automated Quality Gates covering Ruff linting, Ruff formatting, Mypy static typing, Docker Compose multi-stack integrity, and Pytest coverage with 1495 automated tests ($\ge 85\%$ strict threshold, achieving **92.9%** coverage):
+The project enforces strict automated Quality Gates covering Ruff linting, Ruff formatting, Mypy static typing, Docker Compose multi-stack integrity, and Pytest coverage with 1509 automated tests ($\ge 85\%$ strict threshold, achieving **92.9%** coverage):
 
 ```bash
 # Run all quality gates locally
