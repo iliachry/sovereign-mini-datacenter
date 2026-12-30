@@ -1,0 +1,7 @@
+include:
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+  - local: '.gitlab/owasp-devsecops.yml'
+
+# Run Secret Detection on the shared tag-only runner (this project has none).
+secret_detection:
+  tags: [secret-detection]
