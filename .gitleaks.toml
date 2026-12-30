@@ -17,4 +17,5 @@ paths = [
   '''\.js\.map$''',
   '''(^|/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|uv\.lock|poetry\.lock|Cargo\.lock)$''',
   '''(^|/)(google-services\.json|GoogleService-Info\.plist)$''',
+  '''(^|/)firmware/secrets\.yaml\.example$''',
 ]
